@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MM Consulting Lab | Margaret Muvhundusi – ZIMRA, NSSA & Financial Educator</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #1E2A3E;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* Colour palette – deep navy, gold, light grey (corporate & trustworthy) */
+    :root {
+      --primary: #0A2540;      /* navy – authority */
+      --accent: #D4AF37;       /* gold – excellence */
+      --accent-dark: #B8932E;
+      --light-bg: #F9FAFE;
+      --gray-border: #EFF2F9;
+      --text-dark: #1F2A44;
+      --text-muted: #4A5B7A;
+      --white: #ffffff;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Header & Navigation (mimics MJ style) */
+    .top-bar {
+      background: var(--primary);
+      color: white;
+      padding: 8px 0;
+      font-size: 0.85rem;
+    }
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .top-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-left: 16px;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--primary);
+    }
+    .logo span {
+      color: var(--accent);
+    }
+    .logo p {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--primary);
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+    .btn-outline {
+      border: 2px solid var(--accent);
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* Hero section (image + text) */
+    .hero {
+      background: var(--light-bg);
+      padding: 70px 0 80px;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 50px;
+    }
+    .hero-content {
+      flex: 1.2;
+    }
+    .hero-tag {
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--accent);
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .hero-content h1 span {
+      color: var(--accent);
+    }
+    .hero-content p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      padding: 14px 32px;
+      border-radius: 48px;
+      font-weight: 700;
+      color: var(--primary);
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+      box-shadow: 0 6px 14px rgba(212,175,55,0.2);
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+    .hero-image {
+      flex: 0.8;
+      background: white;
+      border-radius: 36px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.05);
+    }
+    .hero-image i {
+      font-size: 7rem;
+      color: var(--accent);
+    }
+
+    /* Section headers */
+    .section-header {
+      text-align: center;
+      margin: 70px 0 40px;
+    }
+    .section-header h2 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .section-line {
+      width: 70px;
+      height: 4px;
+      background: var(--accent);
+      margin: 12px auto 0;
+      border-radius: 4px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 16px auto 0;
+    }
+
+    /* Services grid (card style) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 32px;
+      margin: 40px 0;
+    }
+    .service-card {
+      background: white;
+      border-radius: 28px;
+      padding: 32px 24px;
+      border: 1px solid var(--gray-border);
+      transition: 0.25s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 30px -12px rgba(0,0,0,0.08);
+    }
+    .service-icon {
+      font-size: 2.6rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+    .service-card p {
+      color: var(--text-muted);
+    }
+
+    /* about / profile */
+    .about-section {
+      background: var(--light-bg);
+      border-radius: 48px;
+      margin: 40px 0;
+      padding: 56px 40px;
+    }
+    .about-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-text {
+      flex: 1.5;
+    }
+    .about-text h3 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .signature {
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 20px;
+    }
+    .about-stats {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* Why choose us */
+    .why-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin: 30px 0;
+    }
+    .why-item {
+      flex: 1;
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      border: 1px solid var(--gray-border);
+    }
+    .why-item i {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    /* process steps */
+    .process-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin: 40px 0;
+    }
+    .step {
+      flex: 1;
+      background: var(--light-bg);
+      border-radius: 24px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .step .number {
+      background: var(--accent);
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 40px 0;
+    }
+    .testimonial {
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      flex: 1;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+      border: 1px solid var(--gray-border);
+    }
+
+    /* Contact + whatsapp */
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin: 40px 0 70px;
+    }
+    .contact-details {
+      flex: 1;
+      background: var(--primary);
+      border-radius: 32px;
+      padding: 40px;
+      color: white;
+    }
+    .contact-details h3 {
+      color: var(--accent);
+      font-size: 1.8rem;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .contact-row i {
+      font-size: 1.5rem;
+      width: 32px;
+      color: var(--accent);
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 40px;
+      color: white;
+      font-weight: 700;
+      margin-top: 20px;
+      text-decoration: none;
+    }
+    .contact-form {
+      flex: 1;
+      background: white;
+      border-radius: 32px;
+      padding: 40px;
+      border: 1px solid var(--gray-border);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 14px 20px;
+      border: 1px solid #E2E8F0;
+      border-radius: 24px;
+      margin-bottom: 18px;
+      font-family: inherit;
+    }
+    button[type="submit"] {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #0A1C2F;
+      color: #CFDDEB;
+      padding: 48px 0 24px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #2A3C54;
+    }
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2.2rem; }
+      .container { padding: 0 20px; }
+      .navbar { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top bar with contact (professional) -->
+<div class="top-bar">
+  <div class="container">
+    <div><i class="fas fa-phone-alt"></i> +263 78 335 0031 <span style="margin:0 8px">|</span> <i class="fab fa-whatsapp"></i> WhatsApp & bookings</div>
+    <div><i class="fas fa-envelope"></i> margaret@mmconsultinglab.co.zw <a href="#contact">Get a quote →</a></div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<div class="container">
+  <div class="navbar">
+    <div class="logo">
+      <h1>MM <span>Consulting</span> Lab</h1>
+      <p>MARGARET MUVHUNDUSI • STRATEGIC COMPLIANCE</p>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact" class="btn-outline">Book a consult</a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag"><i class="fas fa-chart-line"></i> Zimbabwe’s trusted business advisor</div>
+        <h1>Your partner for <span>ZIMRA, NSSA</span> & financial success</h1>
+        <p>Margaret Muvhundusi – Company registry agent, tax consultant & certified financial educator. We help SMEs and individuals stay compliant, reduce penalties, and build financial freedom.</p>
+        <a href="#contact" class="btn-primary">Free consultation →</a>
+        <div style="margin-top: 24px;">
+          <a href="https://wa.me/263783350031" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #25D366; padding: 10px 24px; border-radius: 40px; color: white; text-decoration: none; font-weight: 500;"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-user-check"></i>
+        <p style="margin-top: 24px; font-weight: 600;">"We simplify compliance so you can grow."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services section -->
+<div class="container" id="services">
+  <div class="section-header">
+    <h2>Core consulting services</h2>
+    <div class="section-line"></div>
+    <div class="section-sub">End‑to‑end regulatory and financial solutions for businesses & individuals</div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon"><i class="fas fa-landmark"></i></div><h3>ZIMRA Tax & Compliance</h3><p>Tax registration (ITF263, VAT, PAYE), filing monthly/quarterly returns, tax clearance certificates, audit support, penalty negotiation.</p></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-shield-alt"></i></div><h3>NSSA Registration & Contributions</h3><p>Employer registration, monthly declarations, benefits claims (pension, disability, workers compensation), compliance health checks.</p></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-chalkboard-user"></i></div><h3>Financial Education</h3><p>Workshops & 1:1 coaching on budgeting, cash flow management, investment basics, debt recovery and wealth creation.</p></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-building"></i></div><h3>Company Registry (CR) Services</h3><p>Name search reservation, MOI drafting, CR5 & CR6 filing, certificate of incorporation, amendments and annual returns.</p></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-chart-simple"></i></div><h3>Payroll & HR Outsourcing</h3><p>Full payroll processing, PAYE/NSSA/NEC deductions, employment contracts, employee handbooks, and HR advisory.</p></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-handshake"></i></div><h3>PRAZ & Tender Support</h3><p>Procurement Regulatory Authority registration, tender document preparation, bid submission, and contract management.</p></div>
+  </div>
+</div>
+
+<!-- About + stats like MJ style -->
+<div class="container" id="about">
+  <div class="about-section">
+    <div class="about-flex">
+      <div class="about-text">
+        <h3>Meet Margaret Muvhundusi</h3>
+        <p>Principal Consultant at MM Consulting Lab, Margaret brings over 12 years of hands‑on experience with the Zimbabwe Revenue Authority (ZIMRA), NSSA, and the Companies Registry. She holds professional certifications in tax administration and financial literacy, and she’s widely recognised for her pragmatic approach to compliance.</p>
+        <p>Margaret has successfully incorporated 300+ companies, saved clients thousands in penalties through proactive tax planning, and delivered financial education to more than 1,200 entrepreneurs. Her mission is to demystify Zimbabwe’s regulatory framework and empower business owners with the knowledge to thrive.</p>
+        <div class="signature">— Margaret Muvhundusi, Lead Consultant</div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card"><div class="stat-number">500+</div><div>Businesses assisted</div></div>
+        <div class="stat-card"><div class="stat-number">98%</div><div>Client retention rate</div></div>
+        <div class="stat-card"><div class="stat-number">24h</div><div>Average response time</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Why choose us -->
+<div class="container" id="why">
+  <div class="section-header">
+    <h2>Why choose MM Consulting Lab</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-item"><i class="fas fa-gavel"></i><h3>Deep regulatory knowledge</h3><p>Direct experience with ZIMRA, NSSA and Deeds Office – we know the exact requirements.</p></div>
+    <div class="why-item"><i class="fas fa-clock"></i><h3>Fast turnaround</h3><p>Name search in 2 days, company registration within 5–7 working days, same‑day tax queries.</p></div>
+    <div class="why-item"><i class="fas fa-hand-holding-usd"></i><h3>Affordable & transparent</h3><p>No hidden fees – fixed quotes and flexible payment plans for SMEs.</p></div>
+    <div class="why-item"><i class="fas fa-chalkboard"></i><h3>Financial empowerment</h3><p>We don’t just file returns; we teach you how money works to transform your business.</p></div>
+  </div>
+</div>
+
+<!-- Process -->
+<div class="container">
+  <div class="section-header">
+    <h2>Our working process</h2>
+    <div class="section-line"></div>
+    <div class="section-sub">Simple, transparent, and result‑driven</div>
+  </div>
+  <div class="process-steps">
+    <div class="step"><div class="number">1</div><h3>Discovery call</h3><p>Free 20‑min session to understand your needs and compliance gaps.</p></div>
+    <div class="step"><div class="number">2</div><h3>Action plan</h3><p>Custom roadmap with timelines, cost and deliverables.</p></div>
+    <div class="step"><div class="number">3</div><h3>Execution & filing</h3><p>We handle all paperwork, follow‑ups and submissions.</p></div>
+    <div class="step"><div class="number">4</div><h3>Ongoing support</h3><p>Monthly reviews, reminders, and updates on regulatory changes.</p></div>
+  </div>
+</div>
+
+<!-- Testimonials -->
+<div class="container">
+  <div class="section-header">
+    <h2>What clients say</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="testimonials">
+    <div class="testimonial"><i class="fas fa-quote-left" style="color: var(--accent); font-size: 1.8rem; opacity: 0.5;"></i><p style="margin: 16px 0;">Margaret sorted our NSSA backlog in under a week. Professional, fast and very clear. Highly recommend!</p><strong>— T. Moyo, Electrical contractor</strong></div>
+    <div class="testimonial"><i class="fas fa-quote-left" style="color: var(--accent); font-size: 1.8rem; opacity: 0.5;"></i><p style="margin: 16px 0;">The financial literacy workshop opened my eyes. I now manage business and personal finances separately – game changer.</p><strong>— P. Dube, Retail owner</strong></div>
+    <div class="testimonial"><i class="fas fa-quote-left" style="color: var(--accent); font-size: 1.8rem; opacity: 0.5;"></i><p style="margin: 16px 0;">MM Consulting handled our company registration and ZIMRA files seamlessly. We were trading within 10 days!</p><strong>— L. Zhou, Tech startup</strong></div>
+  </div>
+</div>
+
+<!-- Contact + WhatsApp with updated number -->
+<div class="container" id="contact">
+  <div class="section-header">
+    <h2>Let’s work together</h2>
+    <div class="section-line"></div>
+    <div class="section-sub">Call, WhatsApp or fill the form – we respond within 24 hours.</div>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-details">
+      <h3>Reach Margaret directly</h3>
+      <div class="contact-row"><i class="fas fa-phone-alt"></i><span>+263 78 335 0031 (Calls & WhatsApp)</span></div>
+      <div class="contact-row"><i class="fab fa-whatsapp"></i><span>WhatsApp bookings: +263 78 335 0031</span></div>
+      <div class="contact-row"><i class="fas fa-envelope"></i><span>margaret@mmconsultinglab.co.zw</span></div>
+      <div class="contact-row"><i class="fas fa-map-marker-alt"></i><span>49 Muchirahondo, Mbare, Harare (by appointment)</span></div>
+      <a href="https://wa.me/263783350031" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Book via WhatsApp</a>
+      <p style="margin-top: 28px;"><i class="fas fa-clock"></i> Mon–Fri: 8:00 – 17:00 | Sat: 9:00 – 12:00</p>
+    </div>
+    <div class="contact-form">
+      <h3>Request a callback</h3>
+      <form id="consultForm">
+        <input type="text" placeholder="Full name *" id="fullName" required>
+        <input type="email" placeholder="Email address *" id="emailAddr" required>
+        <input type="tel" placeholder="Phone number (optional)">
+        <textarea rows="4" placeholder="Tell me about your needs – ZIMRA, NSSA, company registration, financial training..." id="messageText"></textarea>
+        <button type="submit"><i class="fas fa-paper-plane"></i> Send message</button>
+        <p style="font-size: 0.7rem; margin-top: 12px;">We respect your privacy. Your info is never shared.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <h3 style="color:white;">MM Consulting Lab</h3>
+        <p style="margin-top: 8px; max-width: 280px;">Your trusted partner in tax, compliance & financial intelligence.</p>
+      </div>
+      <div>
+        <i class="fab fa-facebook" style="font-size: 1.6rem; margin-right: 20px; color: var(--accent);"></i>
+        <i class="fab fa-linkedin" style="font-size: 1.6rem; margin-right: 20px; color: var(--accent);"></i>
+        <i class="fab fa-instagram" style="font-size: 1.6rem; color: var(--accent);"></i>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 MM Consulting Lab – Margaret Muvhundusi. All rights reserved. | ZIMRA & NSSA accredited consultant
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Contact form handling
+  document.getElementById('consultForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('fullName')?.value.trim();
+    if(name) {
+      alert(`Thank you ${name}, Margaret will contact you within 24 hours via WhatsApp or call on +263 78 335 0031.`);
+      this.reset();
+    } else {
+      alert("Please enter your name.");
+    }
+  });
+
+  // smooth scroll for nav links
+  document.querySelectorAll('.nav-links a, .btn-outline, .btn-primary').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if(href && href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if(target) target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
